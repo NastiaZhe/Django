@@ -25,3 +25,6 @@ def rozvrh(request):
 def pozdrav(request):
     meno = request.GET.get("meno", "") # .get najde a vrati hodnotu prvku s indexom(klucom) meno, ak ho nenajde vlozi prazdny string
     return render(request, "ulohy/pozdrav.html", {"meno": meno})
+
+def index(request):
+    return render (request, "ulohy/base.html")
