@@ -14,15 +14,18 @@ def du2_(request):
     }
     return render(request, "domace/du2_.html", kontext)
 def du3_teplota(request):
-    ans = None
-    if request.method == 'POST':
-        tep = float(request.POST["tep"])
-        smer = request.POST["smer"]
+    vysledok = ""
 
-        if smer == 'c>f':
-            ans = str(round(tep * 9 / 5 + 32, 1)) + " °F"
-        elif smer == 'f>c':
-            ans = str(round((tep - 32) * 5 / 9, 1)) + " °C"
+    if request.method == "POST":
+        hodnota = float(request.POST.get("tep"))
+        konverzia = request.POST.get("smer")
 
-    return render(request, 'domace/du3_teplota.html', {'ans': ans})
-    
+        if konverzia == "c>f":
+            prevedena_teplota = (hodnota * 1.8) + 32
+            vysledok = f"{round(prevedena_teplota, 1)} °F"
+
+        else:
+            prevedena_teplota = (hodnota - 32) / 1.8
+            vysledok = f"{round(prevedena_teplota, 1)} °C"
+
+    return render(request, "domace/du3_teplota.html", {"ans": vysledok})

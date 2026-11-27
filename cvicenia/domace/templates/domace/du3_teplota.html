@@ -1,13 +1,21 @@
-<form action="" method="post">
+<form method="POST">
     {% csrf_token %}
-    <label for="">zadaj teplotu na prepocet:<input type="text" name="tep"></label><br>
-    <select name="smer" id="smer">
-        <option value="c>f">°C → °F</option>
-        <option value="f>c">°F → °C</option>
-    </select><br>
-    <button>spocitaj</button>
+
+    <label>
+        Zadaj hodnotu teploty:
+        <input type="number" step="any" name="tep" required>
+    </label>
+    <br>
+
+    <select name="smer">
+        <option value="c>f">Celsius na Fahrenheit</option>
+        <option value="f>c">Fahrenheit na Celsius</option>
+    </select>
+    <br>
+
+    <button type="submit">Vypočítaj</button>
 </form>
 
 {% if ans %}
-    <p>vysledok: {{ ans }}</p>
+    <p>Výsledná teplota: {{ ans }}</p>
 {% endif %}
