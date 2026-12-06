@@ -1,3 +1,7 @@
+{%extends "domace/base.html"%}
+{%block titulok%} du2_ {%endblock%}
+{%block obsah%}
+
 <h1>volam sa {{ meno }}</h1>
 {% if vek >= 18%}
 <p> som plnoleta </p>
@@ -13,3 +17,4 @@
     <li>nemam rada skolu</li>
     {% endfor %}
 </ul>
+{% endblock %}

@@ -1,10 +1,17 @@
+{%extends "ulohy/base.html"%}
+{%block titulok%} rozvrh {%endblock%}
+{%block obsah%}
 <h1>{{ den }}</h1>
-<table border="1">
-    <tr><th>Hodina</th><th>Predmet</th></tr>
+<table border = "1">
+    <tr>
+        <th>hodina</th>
+        <th>pedmet</th>
+    </tr>
     {% for h in hodiny %}
         <tr>
             <td>{{ h.cislo }}.</td>
-            <td>{{ h.predmet }}</td>
+            <td>{{ h.predmet }}</td>  
         </tr>
     {% endfor %}
 </table>
+{%endblock%}

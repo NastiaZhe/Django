@@ -4,7 +4,9 @@ def domace(request):
     kontext = {
         "meno": "Anastasiia",
     }
-    return render(request, "domace/domace.html", kontext)
+    return render(request, "domace/o_mne.html", kontext)
+def du_index(request):
+    return render(request, "domace/du_index.html")
 def du2_(request):
     kontext = {
         "meno": "Anastasiia",
@@ -29,3 +31,6 @@ def du3_teplota(request):
             vysledok = f"{round(prevedena_teplota, 1)} °C"
 
     return render(request, "domace/du3_teplota.html", {"ans": vysledok})
+
+def du_index(request):
+    return render(request, "domace/du_index.html")

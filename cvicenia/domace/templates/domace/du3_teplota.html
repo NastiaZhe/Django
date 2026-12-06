@@ -1,3 +1,7 @@
+{%extends "domace/base.html"%}
+{%block titulok%} du3_teplota {%endblock%}
+{%block obsah%}
+
 <form method="POST">
     {% csrf_token %}
 
@@ -19,3 +23,4 @@
 {% if ans %}
     <p>Výsledná teplota: {{ ans }}</p>
 {% endif %}
+{% endblock %}
